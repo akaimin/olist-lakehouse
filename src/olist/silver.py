@@ -51,10 +51,10 @@ def transform_orders(df: DataFrame) -> DataFrame:
         .withColumn("delivery_days",
                     datediff("order_delivered_customer_date", "order_purchase_timestamp"))
         .withColumn("is_late",
-                    when(F.col("order_delivered_customer_date").isNull(), lit(None).cast("boolean"))
+                    when(col("order_delivered_customer_date").isNull(), lit(None).cast("boolean"))
                      .otherwise(to_date("order_delivered_customer_date")
                                 > to_date("order_estimated_delivery_date")))
-        .where(F.col("order_id").isNotNull())
+        .where(col("order_id").isNotNull())
         .dropDuplicates(["order_id"])
     )
     return _finish(out)
