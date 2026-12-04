@@ -1,0 +1,17 @@
+bundle:
+  name: olist_lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog where the pipeline writes data
+    default: workspace
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-e7f72ed2-0bb1.cloud.databricks.com
