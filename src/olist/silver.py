@@ -6,16 +6,16 @@ META_COLS = ["_ingested_at"]
 # ---------- helpers ----------
 
 def _ts(c: str):
-    return expr(f"try_to_timestamp(CAST('{c}' AS STRING))").alias(c)
+    return expr(f"try_to_timestamp(CAST(`{c}` AS STRING))").alias(c)
 
 def _int(c: str, alias: str | None = None):
-    return expr(f"try_cast(try_cast('{c}' AS DOUBLE) AS INT)").alias(alias or c)
+    return expr(f"try_cast(try_cast(`{c}` AS DOUBLE) AS INT)").alias(alias or c)
 
 def _dec(c: str):
-    return expr(f"try_cast('{c}' AS DECIMAL(12,2))").alias(c)
+    return expr(f"try_cast(`{c}` AS DECIMAL(12,2))").alias(c)
 
 def _dbl(c: str):
-    return expr(f"try_cast('{c}' AS DOUBLE)").alias(c)
+    return expr(f"try_cast(`{c}` AS DOUBLE)").alias(c)
 
 def _str(c: str):
     return trim(col(c).cast("string")).alias(c)
